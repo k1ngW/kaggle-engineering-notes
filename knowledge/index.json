@@ -1,0 +1,666 @@
+{
+  "generated": "2026-12-27T12:04:48",
+  "entries": [
+    {
+      "id": "C001",
+      "type": "case",
+      "file": "cases/C001.md",
+      "meta": {
+        "id": "C001",
+        "type": "case",
+        "status": "reviewed",
+        "created": "2026-12-27",
+        "updated": "2026-12-27",
+        "tags": [
+          "early-phase",
+          "postmortem",
+          "self-exploration"
+        ],
+        "competitions": [
+          "name-that-llm"
+        ],
+        "title": "0.663–0.684 阶段：为什么自研没有带来分数",
+        "summary": "早期主赛线在 0.66–0.68；自训成员、偏置/后处理、数据生成都没有转为 LB 增益，根因是隐藏天花板+错误证据层+不连续迭代。",
+        "outcome": "自研阶段最好 0.684（社区全公开栈）；可见提升主要来自绕开 Decoy Fallback、钉池等工程修复和跟随公开方案，而不是自研方法。",
+        "lessons": [
+          "L002",
+          "L003",
+          "L004",
+          "L005",
+          "L006",
+          "L008"
+        ],
+        "related_playbooks": [
+          "P01",
+          "P02"
+        ]
+      }
+    },
+    {
+      "id": "C002",
+      "type": "case",
+      "file": "cases/C002.md",
+      "meta": {
+        "id": "C002",
+        "type": "case",
+        "status": "reviewed",
+        "created": "2026-12-27",
+        "updated": "2026-12-27",
+        "tags": [
+          "data-generation",
+          "postmortem",
+          "falsified"
+        ],
+        "competitions": [
+          "name-that-llm"
+        ],
+        "title": "数据生成路线复盘：为什么会建议、最后停在哪",
+        "summary": "建议的依据是长尾类 recall 低与训练样本少；实际只生成到 GLM/Qwen/Kimi，最难类不可用，模仿 pilot 被证伪，路线未产生 LB 增益。",
+        "outcome": "DeepSeek 模仿 pilot 证伪（2.8% vs 随机 5.6%）；真实模型生成只产出 GLM/Qwen/Kimi 小批量，claude/gpt 目标类拿不到；未完成、无 LB 证据。",
+        "lessons": [
+          "L004",
+          "L003",
+          "L001"
+        ],
+        "related_playbooks": [
+          "P02"
+        ]
+      }
+    },
+    {
+      "id": "C003",
+      "type": "case",
+      "file": "cases/C003.md",
+      "meta": {
+        "id": "C003",
+        "type": "case",
+        "status": "reviewed",
+        "created": "2026-12-27",
+        "updated": "2026-12-27",
+        "tags": [
+          "frontier",
+          "iteration",
+          "posuto-v16",
+          "single-variable"
+        ],
+        "competitions": [
+          "name-that-llm"
+        ],
+        "title": "posuto V16 六连跳：单栈连续迭代长什么样",
+        "summary": "同一套 V16 代码在约 8.5 小时内 6 个版本 0.805→0.814（公开声称），每次只改一个旋钮；对照我们早期换栈/一次性实验的模式。",
+        "outcome": "公开声称 0.805→0.814；我们的 C99–C103 五个 fork 仍在评（截至 2026-12-27 11:35 均 PENDING），实测分待确认。",
+        "lessons": [
+          "L001",
+          "L006",
+          "L007",
+          "L008"
+        ],
+        "related_playbooks": [
+          "P01",
+          "P02"
+        ]
+      }
+    },
+    {
+      "id": "C004",
+      "type": "case",
+      "file": "cases/C004.md",
+      "meta": {
+        "id": "C004",
+        "type": "case",
+        "status": "reviewed",
+        "created": "2026-12-27",
+        "updated": "2026-12-27",
+        "tags": [
+          "evolution",
+          "score-ladder",
+          "frontier-chaser",
+          "methodology"
+        ],
+        "competitions": [
+          "name-that-llm"
+        ],
+        "title": "0.663→0.814：从 fork+自研到自动追前沿的思路改进历程",
+        "summary": "从第一次 fork 0.663 到实测 0.775、再到已提交在评的 0.806–0.814：六次认知转折——证据层、同 prompt 去混淆、可复现性、自动跟随与自研边界。",
+        "outcome": "实测最好 0.775（C95，2026-12-26）；C99–C103 已于 12-27 提交、公开声称 0.806–0.814，尚未出分。提升主要来自跟随公开前沿与工程修复，自研探索没有产生显著 LB 增益。",
+        "lessons": [
+          "L001",
+          "L002",
+          "L003",
+          "L005",
+          "L006",
+          "L007",
+          "L008"
+        ],
+        "related_playbooks": [
+          "P01",
+          "P02"
+        ]
+      }
+    },
+    {
+      "id": "E001",
+      "type": "anatomy",
+      "file": "anatomy/E001.md",
+      "meta": {
+        "id": "E001",
+        "type": "anatomy",
+        "status": "analyzed",
+        "created": "2026-12-27",
+        "updated": "2026-12-27",
+        "competitions": [
+          "name-that-llm"
+        ],
+        "tags": [
+          "v16",
+          "four-readers",
+          "prompt-grouping",
+          "code-anatomy",
+          "config-propagation"
+        ],
+        "title": "V16 0814 four-wcal-glm060 源码解构（第一层：模块地图 + 旋钮定位）",
+        "notebook": "posuto/ntllm-0814-verified775-four-wcal-glm060",
+        "source": "public notebook posuto/ntllm-0814-verified775-four-wcal-glm060；由 knowledge/tools/unpack_notebook.py 本地解包分析（第三方源码不随本仓库分发）",
+        "readability": "56 个单元：52 个代码单元 → 52 个模块文件（20 个 %%writefile、29 个 base85(sha256)+lzma 压缩、3 个 plain），代码总 661,783 字符；SHA 断言全部通过。本条目只完成模块/入口/常量级解构，逐函数 I/O 与行为尚未逐行验证。",
+        "entrypoint": "notebook cell 53 → guard(stage_worker.py, LIMIT=8h40m) → stage_worker 依次 exec ntl_stage_*.py → validate_submission → cell 54 审计",
+        "summary": "V16 0814 的工程骨架：8h40 进程守卫 + .ready 快照恢复 + 多阶段读器/分组后验/融合/门控。0811→0814 只改了两处数值：四读器权重份额重分配，以及主进程 GLM_ALPHA 0.55→0.60（stage_worker 内仍写 0.55，是否生效待核实）。",
+        "pipeline_steps": [
+          "配置段 cell 3：MIX_FROM=6、USE_STREAMED_GLM/USE_KIMI/USE_ATLAS=True、GLM_ALPHA、CLM_W；定位 DATA、OUT、VALID_LABELS、EXPECTED_IDS 与 validate_submission",
+          "模块落盘 cells 1..52：%%writefile + base85+lzma 压缩模块写出 52 个 .py/.json 文件",
+          "进程守卫 cell 53：guard 启动 stage_worker.py，限时 8h40m；超时 kill 进程组；按 *.ready 快照逐个 validate 后原子替换 submission.parquet",
+          "阶段编排 stage_worker.py：exec ntl_stage_10/…/53；每段后 checkpoint（00_cpu、03_prefix、04_kimi、05_gpt、06_atlas、07_flash、08_sibling）",
+          "读器：bicl_reader/bicl_worker（Phi-4/Qwen3-14B/Mistral-24B/Gemma-4-31B）、glm_reader、paired_reader（GLM INT4 + Flash IQ3）、kimi_*、r27_stage、clm_member（GPT 四类）、atlas_duel/atlas_rules",
+          "特征与对齐：segio、features、v1_token_features、native_q8、run_pipeline",
+          "分组与后验：prompt_groups（capped_agglo）、qwen_groups、prompt_dp（distinct_marginals）、gauss（log-posterior/EM/shrinkage）",
+          "融合与门控：infer（blend/decide）、ntl660_readout、pngy_residual、prefix_decisions、duel_apply、cross_review、ntl_stage_52/53",
+          "提交与审计 cell 54：校验 id 顺序、模型集合、无缺失 → 写 variant-proof.json（variant/rows/sha256）"
+        ],
+        "practice_tasks": [
+          "T1：运行 knowledge/tools/unpack_notebook.py，根据 manifest.json 说明 52 个文件的来源/大小/SHA 和调用链（cell 53 → stage_worker → ntl_stage_*）",
+          "T2：独立复写 prompt_dp.distinct_marginals 或 gauss.group_logpost 的最小版本，用合成 6–18 人/组的数据做单元测试，并与源码输出对齐",
+          "T3：追踪 ntl_stage_36.py 中 --hybrid-alpha 的传递，核实 0814 的 GLM_ALPHA=0.60 是否真的进入评分 worker；给出证据或实验设计",
+          "T4：复写一个最小融合/分组组件（例如四读器 log-prob 加权 + Hungarian/DP 后验）并通过合成测试；在 Kaggle 上按 P02 做一次单旋钮改动",
+          "T5：整理可公开的复写代码与笔记（保留原作者的引用/许可；不要整段照搬他人代码）"
+        ],
+        "lessons": [
+          "L001",
+          "L002",
+          "L005",
+          "L007",
+          "L009"
+        ],
+        "related_playbooks": [
+          "P01",
+          "P02",
+          "P03"
+        ]
+      }
+    },
+    {
+      "id": "L001",
+      "type": "lesson",
+      "file": "lessons/l001.md",
+      "meta": {
+        "id": "L001",
+        "type": "lesson",
+        "title": "杠杆排序：新证据通道 ≫ 去混淆 > 新约束/门控 > 重加权 > 重调参",
+        "category": "method",
+        "status": "verified",
+        "confidence": "high",
+        "competitions": [
+          "name-that-llm"
+        ],
+        "created": "2026-12-27",
+        "updated": "2026-12-27",
+        "tags": [
+          "frontier",
+          "evidence-channel",
+          "deconfounding",
+          "lever-order"
+        ],
+        "summary": "公开前沿 ≥0.003 的跳都来自加新证据通道或去混淆；权重/后处理微调多在 ±0.002 噪声内。",
+        "claim": "已有强基座时，单位工程量的提升排序：新增独立证据通道 ≫ 同 prompt 去混淆 > 新约束/门控 > 重加权 > 重调参。",
+        "applies_when": "多模型读器/似然融合的文本分类或类似 code competition，且基座已可跑、可复现。",
+        "not_applies_when": "基座自身有静默降级、缺源、路径或版本问题（先做 L002 的基座审计）；确定性 verifier 型比赛（如 QCC）不适用此排序。",
+        "decision": "看到新方案先问：加通道还是调权重？动哪个子集？去掉什么混淆？首轮预算优先给新证据通道与去混淆，不给权重微调。",
+        "evidence": [
+          "https://github.com/k1ngW/ntl-own-baseline/blob/master/docs/frontier_anatomy.md §6 F1/F2/F4：29 条公开前沿里所有 ≥0.003 的跳都是新证据通道或去混淆",
+          "https://github.com/k1ngW/ntl-own-baseline/blob/master/docs/比赛经验.md §二：加通道 +0.003~0.008，去混淆 +0.003，权重微调 +0.001 且在噪声内",
+          "posuto V16 同栈系列 0805→0814：12-26 16:50 到 12-27 01:20，公开声称 0.805→0.814（尚待我们实测确认）"
+        ],
+        "counter_evidence": [
+          "弱栈时期（0.663 前后）后处理与偏置改动为负收益；前提是基座已强且已修好（见 C001）"
+        ],
+        "related": [
+          "L002",
+          "L005",
+          "L006",
+          "C003"
+        ]
+      }
+    },
+    {
+      "id": "L002",
+      "type": "lesson",
+      "file": "lessons/l002.md",
+      "meta": {
+        "id": "L002",
+        "type": "lesson",
+        "title": "先审计基座的真实分数，再做自研增量",
+        "category": "engineering",
+        "status": "verified",
+        "confidence": "high",
+        "competitions": [
+          "name-that-llm"
+        ],
+        "created": "2026-12-27",
+        "updated": "2026-12-27",
+        "tags": [
+          "base-audit",
+          "decoy",
+          "version-pinning",
+          "reproducibility"
+        ],
+        "summary": "静默降级、数据集版本漂移和路径错误会把自研信号全部吞掉；先证明基座真跑在目标版本上。",
+        "claim": "自研改动必须建立在已验证、无静默降级的基座上；否则会把基座天花板误判为方法无效。",
+        "applies_when": "复现公开 notebook，依赖 dataset_sources/kernel_sources/模型源、版本化数据或带 fallback 的管线。",
+        "not_applies_when": "从零写的简单基线，且每个组件都可在本地/云端直接验证、没有隐藏回退分支。",
+        "decision": "自研前做三项确认：是否触发 Decoy Fallback；数据/池版本是否钉死；日志是否完整跑到 submission。任一不通过就先修基座，不开方法实验。",
+        "evidence": [
+          "evidence/experiments.md 11-08：缺私有数据集触发 Decoy Fallback 封顶 0.666；绕开后 C8 = 0.673",
+          "knowledge/cases/C004.md：0.672 栈依赖 Open Pool v13（190,588 行）；新版 212,623 行只有 0.666；kernel_sources 的版本后缀在评分时被静默忽略",
+          "evidence/submissions.md：C1 钉池 0.667；B1 隐藏重跑因 infer.py 的 pathlib NameError 报错",
+          "https://github.com/k1ngW/ntl-own-baseline/blob/master/docs/比赛经验.md §三：路径/联网/id_no 等工程坑会吃掉整轮提交"
+        ],
+        "counter_evidence": [],
+        "related": [
+          "L003",
+          "L008",
+          "C001",
+          "P02"
+        ]
+      }
+    },
+    {
+      "id": "L003",
+      "type": "lesson",
+      "file": "lessons/l003.md",
+      "meta": {
+        "id": "L003",
+        "type": "lesson",
+        "title": "自训成员的价值来自独立信息，不是同配方再训一个",
+        "category": "strategy",
+        "status": "verified",
+        "confidence": "high",
+        "competitions": [
+          "name-that-llm"
+        ],
+        "created": "2026-12-27",
+        "updated": "2026-12-27",
+        "tags": [
+          "ensemble",
+          "self-training",
+          "diversity",
+          "lora"
+        ],
+        "summary": "集成成员的边际价值由误差相关度与自身强度共同决定；同族同数据的复制品几乎没有独立增量。",
+        "claim": "在集成/堆叠场景中，自训成员只有在引入独有数据、架构、训练目标或观察视角时才可能贡献稳定增量；否则优先加公开强读器。",
+        "applies_when": "依赖多成员融合的比赛；已有一个强基座，考虑自训模型/适配器增添一票。",
+        "not_applies_when": "单模型容量本身就是瓶颈、或还没有既有成员可对比的从零探索阶段。",
+        "decision": "自训前写清独立信息源；验证三关：干净分组 OOF、与现有成员的误差相关度、至少一次 LB 确认。三关不过就不做。",
+        "evidence": [
+          "evidence/experiments.md：自训 LoRA24 五折 OOF 0.4805，社区参考 0.4816（只是持平）",
+          "evidence/submissions.md：B1 自训成员提交隐藏重跑 ERROR；C6 带 6-adapter 自训成员测得 0.671，未超过 0.672 基座",
+          "https://github.com/k1ngW/ntl-own-baseline/blob/master/docs/迭代思路.md §七：0.744→0.748 靠新增 NF4 Qwen3.8-27B 读器；0.764 改用 Bi-Cluster 多厂商读器"
+        ],
+        "counter_evidence": [
+          "如果自训成员带来全新数据或不同归纳偏置（而非照抄配方），可能有效；本条反对的是无差异化的同构复刻"
+        ],
+        "related": [
+          "L001",
+          "L002",
+          "L004",
+          "C001"
+        ]
+      }
+    },
+    {
+      "id": "L004",
+      "type": "lesson",
+      "file": "lessons/l004.md",
+      "meta": {
+        "id": "L004",
+        "type": "lesson",
+        "title": "没有目标模型访问、分布也对不齐时，不投入生成训练数据",
+        "category": "strategy",
+        "status": "verified",
+        "confidence": "high",
+        "competitions": [
+          "name-that-llm"
+        ],
+        "created": "2026-12-27",
+        "updated": "2026-12-27",
+        "tags": [
+          "data-generation",
+          "synthetic-data",
+          "feasibility",
+          "api-cost"
+        ],
+        "summary": "合成训练数据只有在能调用目标类别模型且版本/分布对齐时才有意义；拿不到最难类，补数据只会补到容易类。",
+        "claim": "当任务按生成源分类且最难类来自不可访问的模型时，生成训练数据不是有效杠杆；先做目标模型可访问性与分布对齐审计。",
+        "applies_when": "标签是生成模型、考虑调用 API 或本地模型造样本；或看到 recap 低怀疑类缺数据。",
+        "not_applies_when": "公开数据集/公开读器能直接提供更强证据通道时；或任务不是按生成源分类。",
+        "decision": "先核对目标模型访问与规则；若要做，只允许 单类 pilot → prompt 分组 CV → 一次 LB 的闸门；目标类拿不到就直接判不可行，不把等待 API key 当长期待办。",
+        "evidence": [
+          "evidence/experiments.md §六：DeepSeek 模仿 18 个模型，被真实训练集模型判对率 2.8%，低于随机 5.6%",
+          "proxy/gen_plan.md：第一梯队是 claude-fable-5 / gpt-5.6-sol / GLM 两兄弟 / kimi；实际生成文件只有 glm、qwen、kimi（gen_glm_t1.parquet / gen_qwen_t1.parquet / gen_kimi_t1.parquet）",
+          "evidence/experiments.md 11-07：每类召回低的是 claude-fable-5 0.235、glm-5.3-flash 0.233、glm-5.3 0.293、gpt-5.6-sol 0.320",
+          "knowledge/cases/C004.md 12-23 规则记录：Benchmarks proxy 配额不能生成训练数据；自生成数据无需公开（以官方原文为准）"
+        ],
+        "counter_evidence": [
+          "若某类目标模型可调用，且 pilot 同时显示单类 CV 与 LB 稳定提升，数据路线可重启；本库不永久否定"
+        ],
+        "related": [
+          "C002",
+          "L003",
+          "L001"
+        ]
+      }
+    },
+    {
+      "id": "L005",
+      "type": "lesson",
+      "file": "lessons/l005.md",
+      "meta": {
+        "id": "L005",
+        "type": "lesson",
+        "title": "验证协议：prompt 分组 CV + 实测 LB；不拿标题分与小 OOF 差做决策",
+        "category": "validation",
+        "status": "verified",
+        "confidence": "high",
+        "competitions": [
+          "name-that-llm"
+        ],
+        "created": "2026-12-27",
+        "updated": "2026-12-27",
+        "tags": [
+          "cv",
+          "leakage",
+          "noise",
+          "lb"
+        ],
+        "summary": "文本多分类必须按 prompt/来源分组切折；OOF 只做相对比较；单次 0.001–0.002 在重跑噪声内不能单独采纳。",
+        "claim": "带分组结构的文本比赛里，验证集必须按 prompt/来源分组；外部语料会破坏 OOF 与 LB 的一致性；低于噪声带的差异不能作为采纳依据。",
+        "applies_when": "带 prompt_id/作者/来源分组结构的文本分类比赛。",
+        "not_applies_when": "分数由确定性 verifier 给出、无采样/重跑噪声的比赛（如 QCC）。",
+        "decision": "每个假设先定分组 CV 指标与最小效应；OOF 通过后再用一次提交做 LB 确认；标题分只做筛选，不做结论。",
+        "evidence": [
+          "evidence/experiments.md #2：加 12.4 万段公开语料后 OOF 0.4442、LB 0.401，OOF 比 LB 乐观 0.043",
+          "knowledge/cases/C004.md 12-27：讨论 765699，CV 涨 0.10–0.15 的组内均衡技巧在 LB 不迁移；同码重跑噪声约 ±0.002–0.005",
+          "https://github.com/k1ngW/ntl-own-baseline/blob/master/docs/迭代思路.md §八：C76 标题 0.748 实测 0.752；C78 0.754 实测 0.754",
+          "knowledge/cases/C004.md 12-26：用户决定不做重跑方差实验，±0.002 采用作者口径"
+        ],
+        "counter_evidence": [],
+        "related": [
+          "P02",
+          "L006",
+          "C001"
+        ]
+      }
+    },
+    {
+      "id": "L006",
+      "type": "lesson",
+      "file": "lessons/l006.md",
+      "meta": {
+        "id": "L006",
+        "type": "lesson",
+        "title": "单变量、不跨栈迁移：旋钮只在目标栈上生效",
+        "category": "validation",
+        "status": "verified",
+        "confidence": "high",
+        "competitions": [
+          "name-that-llm"
+        ],
+        "created": "2026-12-27",
+        "updated": "2026-12-27",
+        "tags": [
+          "ablation",
+          "single-variable",
+          "non-transfer",
+          "tuning"
+        ],
+        "summary": "同一改动在不同栈上符号相反很常见；冻结栈、单变量验证，再谈叠加。",
+        "claim": "集成/后处理中的旋钮有效性依赖当前成员构成；必须先在冻结的目标栈上单变量验证，未验证的组合不得直接叠加。",
+        "applies_when": "融合权重、分组参数、后处理阈值、成员增删等调参。",
+        "not_applies_when": "修复确定性 bug、数据泄漏或接口错误等与栈无关的问题。",
+        "decision": "冻结基座 → 一次只改一个旋钮 → 记录效应与噪声 → 不叠加未验证项；换栈后旧结论重新验证。",
+        "evidence": [
+          "https://github.com/k1ngW/ntl-own-baseline/blob/master/docs/迭代思路.md：gsq 3%→6% 在 0.680 栈 +0.001（C20），搬到 0.684 栈 −0.002（C23）",
+          "evidence/experiments.md 11-11：sinkhorn mix 35%→50% 单独改 −0.002（C21）；gsq≥0.12 与 mix 0.50 组合同崩溃",
+          "evidence/experiments.md 11-12/13：删 deb −0.010（C25）；deb 权重 1.0→1.5 无变化（C27）；comp 0.15→0.25 无变化（C28）",
+          "evidence/experiments.md §五：配对损失五折均值 +0.0026，每折 SE≈0.021，不显著"
+        ],
+        "counter_evidence": [],
+        "related": [
+          "L001",
+          "L005",
+          "L008",
+          "P02"
+        ]
+      }
+    },
+    {
+      "id": "L007",
+      "type": "lesson",
+      "file": "lessons/l007.md",
+      "meta": {
+        "id": "L007",
+        "type": "lesson",
+        "title": "可复现性和运行时间是一等约束",
+        "category": "engineering",
+        "status": "verified",
+        "confidence": "high",
+        "competitions": [
+          "name-that-llm"
+        ],
+        "created": "2026-12-27",
+        "updated": "2026-12-27",
+        "tags": [
+          "runtime",
+          "timeout",
+          "fallback",
+          "final-submission"
+        ],
+        "summary": "code competition 的方案价值 = 分数 × 重跑存活率；最终两个 final 必须都完整验证过。",
+        "claim": "在需要隐藏重跑的 code competition 中，方案价值等于分数乘以重跑存活率；高风险高分方案不能作为唯一底牌。",
+        "applies_when": "有 9 小时重跑限制的 code competition；依赖多模型/大数据集、评分排队慢的环境。",
+        "not_applies_when": "非 code competition，或即时打分且无重跑风险的比赛。",
+        "decision": "选方案先看日志与耗时；避开带 last-good/fallback 降级的版本；保留两个完整重跑通过的 final 候选；不为 +0.001 冒超时风险。",
+        "evidence": [
+          "https://github.com/k1ngW/ntl-own-baseline/blob/master/docs/frontier_anatomy.md §6 F6/F7：22 次复现中 5 次硬失败、3 次降级；同分方案脆弱性不同",
+          "evidence/submissions.md：C94/C98 评分重跑超时；C75 超时；C35/C53 无分（疑超时）；C84 重跑报错",
+          "evidence/submissions.md：C85 超时后 last-good 降级到 0.692（−0.066）",
+          "knowledge/cases/C004.md 12-26：V16 系列 commit 只跑公共预览，评分重跑才跑全管线；运行时风险另计"
+        ],
+        "counter_evidence": [],
+        "related": [
+          "L008",
+          "P01"
+        ]
+      }
+    },
+    {
+      "id": "L008",
+      "type": "lesson",
+      "file": "lessons/l008.md",
+      "meta": {
+        "id": "L008",
+        "type": "lesson",
+        "title": "复现跑步机：只追公开前沿会随前沿更新而落后",
+        "category": "strategy",
+        "status": "verified",
+        "confidence": "medium",
+        "competitions": [
+          "name-that-llm"
+        ],
+        "created": "2026-12-27",
+        "updated": "2026-12-27",
+        "tags": [
+          "frontier",
+          "speed",
+          "strategy",
+          "final-selection"
+        ],
+        "summary": "榜单更新快于复现周期时，只追公开方案最高只能抓到某个时间切片的前沿。",
+        "claim": "如果公开前沿增长速度大于自己的复现周期，只追公开方案会结构性落后；它是保牌策略，不是冲金策略。",
+        "applies_when": "公开竞争激烈、每日有新方案、复现+评分排队合计 1–2 天的比赛。",
+        "not_applies_when": "公开区停滞，或比赛早期绝对差距大、跟随仍能快速上升时（此时跟随优先）。",
+        "decision": "先把跟随做快（自动巡检、fork 审计、额度管理）；若要超过前沿，必须在前沿栈上做可验证的增量并给出基线/阈值/停止条件；否则接受稳健保牌并选好 final。",
+        "evidence": [
+          "knowledge/cases/C004.md 复现跑步机算术：11-21 我们 0.709 vs 铜 0.703；11-24 0.718 vs 0.718；11-27 0.718 vs 0.723；榜单约 +0.003/天，复现周期 1–2 天",
+          "公开前沿 12-26 0.806 → 12-27 0.814（posuto V16 系列），间隔约 8.5 小时",
+          "knowledge/cases/C004.md 12-26 用户长期立场：只追公开区，不主动造新方法"
+        ],
+        "counter_evidence": [
+          "12-26 前公开方案一次复现就带来 +0.003~+0.010 的跃升；因此早期/稀疏前沿阶段跟随优先"
+        ],
+        "related": [
+          "L001",
+          "L007",
+          "C001",
+          "C003"
+        ]
+      }
+    },
+    {
+      "id": "L009",
+      "type": "lesson",
+      "file": "lessons/l009.md",
+      "meta": {
+        "id": "L009",
+        "type": "lesson",
+        "title": "fork 跑通 ≠ 工程能力：源码要解包、标注、复写、单旋钮改造",
+        "category": "meta",
+        "status": "open",
+        "confidence": "medium",
+        "competitions": [
+          "name-that-llm"
+        ],
+        "created": "2026-12-27",
+        "updated": "2026-12-27",
+        "tags": [
+          "engineering-capability",
+          "code-reading",
+          "practice",
+          "animation"
+        ],
+        "summary": "工程能力以能解构并重写为准，不以 fork 次数或阅读时长计量；必须产出 anatomy 笔记、可运行复写与一次单旋钮改造。",
+        "claim": "能读/能跑别人的长管线不等于能重建或改进它；工程能力要用 解包→数据流→复写核心部件→单旋钮改造→留档 来证明，而不是以 fork 次数计量。",
+        "applies_when": "面对规模大、依赖重、含压缩模块的公开 notebook，想把它转化为自己的能力或作品。",
+        "not_applies_when": "只为稳定复现拿分的保牌阶段（此时按 P01 做复制与风险审计即可，不必逐行重写）。",
+        "decision": "每个重点方案至少产出 1 份 anatomy 条目 + 1 个可运行的最小复写/练习 + 1 次单旋钮改动记录；能力验收看产物，不看阅读时长。",
+        "evidence": [
+          "knowledge/anatomy/E001.md：0814 含 52 模块、661,783 字符代码，20 writefile + 29 base85+lzma + 3 plain，SHA 全通过",
+          "knowledge/tools/unpack_notebook.py：本地解包工具（纯文本操作）；0811/0814 本地解包（第三方源码不随仓库分发）",
+          "E001 §2：0811→0814 仅 2 处数值变化（GLM_ALPHA 与四读器权重份额）——不读源码无法知道怎么改"
+        ],
+        "counter_evidence": [],
+        "related": [
+          "E001",
+          "P03",
+          "L002",
+          "L007"
+        ]
+      }
+    },
+    {
+      "id": "P01",
+      "type": "playbook",
+      "file": "playbooks/P01.md",
+      "meta": {
+        "id": "P01",
+        "type": "playbook",
+        "status": "active",
+        "created": "2026-12-27",
+        "updated": "2026-12-27",
+        "tags": [
+          "frontier",
+          "submission",
+          "automation",
+          "fork"
+        ],
+        "title": "公开前沿跟踪与提交协议",
+        "summary": "从巡检到 fork、日志审计、提交、台账的固定流程；防止路径/联网/版本/超时等静默失败。",
+        "trigger": "每 30–60 分钟自适应巡检；每日 08:01 CST 提交触发；出现新的高分公开 notebook 时。",
+        "scope": "code competition 的公开前沿跟随（name-that-llm 及同类）；QCC 等确定性/非 code 比赛走各自项目 STATE。",
+        "lessons": [
+          "L002",
+          "L005",
+          "L007",
+          "L008"
+        ]
+      }
+    },
+    {
+      "id": "P02",
+      "type": "playbook",
+      "file": "playbooks/P02.md",
+      "meta": {
+        "id": "P02",
+        "type": "playbook",
+        "status": "active",
+        "created": "2026-12-27",
+        "updated": "2026-12-27",
+        "tags": [
+          "self-experiment",
+          "gate",
+          "validation",
+          "budget"
+        ],
+        "title": "自研想法准入与验证闸门",
+        "summary": "任何加方法、加数据、自训成员、改后处理之前，先过基座审计→单变量→噪声门槛→成本/运行时→一次 LB 闸门。",
+        "trigger": "想在现有栈上改方法、加数据、自训成员、改后处理；或被低 recall/低 OOF 触发想到“补数据”时。",
+        "scope": "已有强基座的研究/优化阶段；新比赛从零探索可先跳过部分 gate，但需记录为什么。",
+        "lessons": [
+          "L001",
+          "L002",
+          "L003",
+          "L004",
+          "L005",
+          "L006",
+          "L007"
+        ]
+      }
+    },
+    {
+      "id": "P03",
+      "type": "playbook",
+      "file": "playbooks/P03.md",
+      "meta": {
+        "id": "P03",
+        "type": "playbook",
+        "status": "active",
+        "created": "2026-12-27",
+        "updated": "2026-12-27",
+        "tags": [
+          "engineering-capability",
+          "code-reading",
+          "reimplementation",
+          "practice"
+        ],
+        "title": "源码解构与从零复写训练法",
+        "summary": "从公开前沿 notebook 到可验证工程能力的闭环：解包→分层地图→版本 diff→最小复写→单旋钮实验→作品化。",
+        "trigger": "想把公开前沿方案变成自己的工程能力；或准备在强栈上做自己的增量之前。",
+        "scope": "多数据集/多模型/多阶段、含压缩或超长代码的 Kaggle notebook（如 V16 0814）。",
+        "lessons": [
+          "L001",
+          "L002",
+          "L005",
+          "L007",
+          "L009"
+        ]
+      }
+    }
+  ]
+}
