@@ -1,6 +1,7 @@
 # Kaggle 工程笔记 · name-that-llm 0.30 → 0.775 的方法与工程复盘
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![validate](https://github.com/k1ngW/kaggle-engineering-notes/actions/workflows/validate.yml/badge.svg)](https://github.com/k1ngW/kaggle-engineering-notes/actions/workflows/validate.yml)
 
 > 一份可检索、可验证、可复用的 Kaggle 工程经验库：从 0.30 的自建基线，到 0.775 的公开方案复现，再到 0.8x 前沿方案的源码解构（记录日期 2026-12-27，比赛仍在进行）。
 
@@ -42,6 +43,7 @@ knowledge/
   tools/unpack_notebook.py 解包 %%writefile / base85+lzma 模块
 evidence/                 提交台账与实验台账快照
 tests/                    对解包器和知识库校验器的单元测试
+.github/workflows/        CI：每次 push 校验知识库并跑测试
 ```
 
 ## 本地使用
